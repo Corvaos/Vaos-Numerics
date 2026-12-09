@@ -1,13 +1,14 @@
 #pragma once
 
 #include "vaos/numerics/Vector3.h"
+#include "vaos/numerics/TypeConstraints.h"
 
 #include <array>
 #include <cmath>
 
 namespace vaos::numerics
 {
-  template <typename T, std::size_t Rows, std::size_t Columns>
+  template <NumericScalar T, std::size_t Rows, std::size_t Columns>
   class Matrix
   {
     std::array<T, Rows * Columns> data;
@@ -48,7 +49,7 @@ namespace vaos::numerics
       return output;
     }
 
-    [[nodiscard]] Matrix operator*(const double& a) const
+    [[nodiscard]] Matrix operator*(const T a) const
     {
       Matrix<T, Rows, Columns> output;
 
@@ -60,7 +61,7 @@ namespace vaos::numerics
       return output;
     }
 
-    [[nodiscard]] Matrix operator/(const double& a) const
+    [[nodiscard]] Matrix operator/(const T a) const
     {
       Matrix<T, Rows, Columns> output;
 
@@ -89,7 +90,7 @@ namespace vaos::numerics
       }
     }
 
-    void operator*=(const float& a)
+    void operator*=(const T a)
     {
       for (int i = 0; i < Rows * Columns; i++)
       {
@@ -97,7 +98,7 @@ namespace vaos::numerics
       }
     }
 
-    void operator/=(const float& a)
+    void operator/=(const T a)
     {
       for (int i = 0; i < Rows * Columns; i++)
       {
@@ -118,7 +119,7 @@ namespace vaos::numerics
       {
         for (int column = 0; column < z; column++)
         {
-          float sum = 0;
+          T sum = 0;
 
           for (size_t i = 0; i < Columns; i++)
           {
@@ -144,9 +145,13 @@ namespace vaos::numerics
         squareSum += data[i] ^ 2;
       }
 
-      for (int i = 0; i < Rows * Columns; i++)
+      if (squareSum != 0)
       {
-        output[i] /= squareSum;
+        squareSum = sqrt(squareSum);
+        for (int i = 0; i < Rows * Columns; i++)
+        {
+          output[i] /= squareSum;
+        }
       }
 
       return output;
@@ -159,9 +164,9 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with scale
     /// @param a Vector3 as the scale in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> scale(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> scale(const Vector3<VectorType>& a)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
       output.data[0] = a.x;
       output.data[5] = a.y;
       output.data[10] = a.z;
@@ -172,12 +177,12 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with rotation around the x-axis
     /// @param a Vector3 as the rotation in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> rotateX(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> rotateX(const Vector3<VectorType>& a)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
 
-      const float c = std::cos(a.x);
-      const float s = std::sin(a.x);
+      const T c = std::cos(a.x);
+      const T s = std::sin(a.x);
       output.data[5] *= c;
       output.data[6] *= s;
       output.data[9] *= -s;
@@ -190,12 +195,12 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with rotation around the y-axis
     /// @param a Vector3 as the rotation in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> rotateY(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> rotateY(const Vector3<VectorType>& a)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
 
-      const float c = std::cos(a.y);
-      const float s = std::sin(a.y);
+      const T c = std::cos(a.y);
+      const T s = std::sin(a.y);
       output.data[0] = c;
       output.data[2] = -s;
       output.data[8] = s;
@@ -208,12 +213,12 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with rotation around the z-axis
     /// @param a Vector3 as the rotation in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> rotateZ(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> rotateZ(const Vector3<VectorType>& a)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
 
-      const float c = std::cos(a.z);
-      const float s = std::sin(a.z);
+      const T c = std::cos(a.z);
+      const T s = std::sin(a.z);
       output.data[0] = c;
       output.data[1] = s;
       output.data[4] = -s;
@@ -226,7 +231,7 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with rotation around all axes
     /// @param a Vector3 as the rotation in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> rotate(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> rotate(const Vector3<VectorType>& a)
     {
       return rotateZ(a) * rotateY(a) * rotateX(a);
     }
@@ -235,9 +240,9 @@ namespace vaos::numerics
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with translation around the origin
     /// @param a Vector3 as the translation in all dimensions
-    [[nodiscard]] static Matrix<float, 4, 4> translate(const Vector3<VectorType>& a)
+    [[nodiscard]] static Matrix<T, 4, 4> translate(const Vector3<VectorType>& a)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
       output.data[12] = a.x;
       output.data[13] = a.y;
       output.data[14] = a.z;
@@ -246,10 +251,10 @@ namespace vaos::numerics
 
     /// @author Corvaos
     /// @brief Creates a new matrix (4x4) with projection under a specified aspect
-    /// @param aspect Float as the aspect ratio of the matrix
-    [[nodiscard]] static Matrix<float, 4, 4> projection(const float& aspect)
+    /// @param aspect Double as the aspect ratio of the matrix
+    [[nodiscard]] static Matrix<T, 4, 4> projection(const double aspect)
     {
-      Matrix<float, 4, 4> output;
+      Matrix<T, 4, 4> output;
       if (aspect > 1)
       {
         output.data[0] = 1.0f / aspect;
@@ -258,6 +263,27 @@ namespace vaos::numerics
       {
         output.data[5] = aspect;
       }
+      return output;
+    }
+
+    [[nodiscard]] static Matrix<T, 4, 4> orthographic(
+      const T right,
+      const T left,
+      const T bottom,
+      const T top,
+      const T near,
+      const T far
+    )
+    {
+      Matrix<T, 4, 4> output;
+      output.valueAt(0,0) = 2.0f / (right-left);
+      output.valueAt(1,1) = 2.0f / (top-bottom);
+      output.valueAt(2,2) = 2.0f / (far-near);
+
+      output.valueAt(0, 3) = -(right + left) / (right - left);
+      output.valueAt(1, 3) = -(top + bottom) / (top - bottom);
+      output.valueAt(2  , 3) = -(far + near) / (far - near);
+
       return output;
     }
 
@@ -304,7 +330,20 @@ namespace vaos::numerics
     }
   };
 
-  using Matrix2 = Matrix<float, 2, 2>;
-  using Matrix3 = Matrix<float, 3, 3>;
-  using Matrix4 = Matrix<float, 4, 4>;
+  // Quick references
+  using Matrix2ld = Matrix<long double, 2, 2>;
+  using Matrix3ld = Matrix<long double, 3, 3>;
+  using Matrix4ld = Matrix<long double, 4, 4>;
+
+  using Matrix2d = Matrix<double, 2, 2>;
+  using Matrix3d = Matrix<double, 3, 3>;
+  using Matrix4d = Matrix<double, 4, 4>;
+
+  using Matrix2f = Matrix<float, 2, 2>;
+  using Matrix3f = Matrix<float, 3, 3>;
+  using Matrix4f = Matrix<float, 4, 4>;
+
+  using Matrix2i = Matrix<int, 2, 2>;
+  using Matrix3i = Matrix<int, 3, 3>;
+  using Matrix4i = Matrix<int, 4, 4>;
 } // namespace vaos::numerics

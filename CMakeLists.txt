@@ -24,10 +24,13 @@ target_sources(VaosNumerics INTERFACE
     FILE_SET HEADERS
     BASE_DIRS include
     FILES
-        include/vaos/numerics/Matrix.h
-        include/vaos/numerics/Transform.h
         include/vaos/numerics/Vector3.h
+        include/vaos/numerics/Transform.h
+        include/vaos/numerics/Matrix.h
+
+        include/vaos/numerics/TypeConstraints.h
         include/vaos/numerics/Units.h
+
         include/vaos/numerics/Random.h
 )
 

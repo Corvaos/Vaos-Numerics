@@ -99,11 +99,11 @@ namespace vaos::numerics
 
     /// @author Corvaos
     /// @brief Outputs the translation as a single matrix (4x4) object
-    [[nodiscard]] Matrix4 matrix() const
+    [[nodiscard]] Matrix4f matrixDouble() const
     {
-      return Matrix4::translate(translation)
-        * Matrix4::rotate(rotation)
-        * Matrix4::scale(scale);
+      return Matrix4f::translate(translation)
+        * Matrix4f::rotate(rotation)
+        * Matrix4f::scale(scale);
     }
   };
 } // namespace vaos::numerics

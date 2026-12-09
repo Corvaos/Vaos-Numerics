@@ -2,20 +2,11 @@
 
 #include <cmath>
 
-#include "Units.h"
+#include "vaos/numerics/Units.h"
+#include "vaos/numerics/TypeConstraints.h"
 
 namespace vaos::numerics
 {
-  /// @author Corvaos
-  /// @brief A type-enforcer that allows integers, floats, doubles, and longs.
-  template <typename type>
-  // Restrict possible types to the following:
-  concept NumericScalar =
-    std::is_same_v<type, int> ||
-    std::is_same_v<type, float> ||
-    std::is_same_v<type, double> ||
-    std::is_same_v<type, long>;
-
   /// @author Corvaos
   /// @brief A Three-Dimensional Vector
   template <NumericScalar T>
@@ -90,6 +81,10 @@ namespace vaos::numerics
     [[nodiscard]] Vector3 normalize() const
     {
       Vector3 result = {x, y, z};
+      if (x == 0 && y == 0 && z == 0)
+      {
+        return {0,0,0};
+      }
       return result / result.length();
     }
 
