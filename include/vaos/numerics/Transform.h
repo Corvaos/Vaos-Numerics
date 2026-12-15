@@ -98,12 +98,52 @@ namespace vaos::numerics
     }
 
     /// @author Corvaos
-    /// @brief Outputs the translation as a single matrix (4x4) object
-    [[nodiscard]] Matrix4f matrixDouble() const
+    /// @brief Outputs the translation as a long double matrix (4x4) object
+    [[nodiscard]] Matrix4ld matrixLongDouble() const
+    {
+      return Matrix4ld::translate(translation)
+        * Matrix4ld::rotate(rotation)
+        * Matrix4ld::scale(scale);
+    }
+
+    /// @author Corvaos
+    /// @brief Outputs the translation as a double matrix (4x4) object
+    [[nodiscard]] Matrix4d matrixDouble() const
+    {
+      return Matrix4d::translate(translation)
+        * Matrix4d::rotate(rotation)
+        * Matrix4d::scale(scale);
+    }
+
+    /// @author Corvaos
+    /// @brief Outputs the translation as a float matrix (4x4) object
+    [[nodiscard]] Matrix4f matrixFloat() const
     {
       return Matrix4f::translate(translation)
         * Matrix4f::rotate(rotation)
         * Matrix4f::scale(scale);
+    }
+
+    /// @brief Outputs the translation as an int matrix (4x4) object
+    [[nodiscard]] Matrix4i matrixInt() const
+    {
+      return Matrix4i::translate(translation)
+        * Matrix4i::rotate(rotation)
+        * Matrix4i::scale(scale);
+    }
+
+    [[nodiscard]] std::string toString() const
+    {
+      return
+        "Translation: " + translation.toString() + "\n" +
+        "Rotation: " + rotation.toString() + "\n" +
+        "Scale: " + scale.toString() + "\n";
+    }
+
+    friend std::ostream& operator<<(std::ostream& os, const Transform& a)
+    {
+      os << a.toString();
+      return os;
     }
   };
 } // namespace vaos::numerics

@@ -8,7 +8,7 @@
 namespace vaos::numerics
 {
   /// @author Corvaos
-  /// @brief A Three-Dimensional Vector
+  /// @brief a three-dimensional vector
   template <NumericScalar T>
   struct Vector3
   {

@@ -3,6 +3,7 @@
 #include "vaos/numerics/Matrix.h"
 #include "vaos/numerics/Units.h"
 #include "vaos/numerics/Random.h"
+#include "vaos/numerics/Transform.h"
 
 using namespace vaos::numerics;
 
@@ -18,6 +19,8 @@ int main()
 
   const Vector3<double> a = {2,3,4};
   const Vector3<double> b = {5,6,7};
+  const Transform c = {{0,1,2}, {4,5,6}, {7,8,9}};
   std::cout << a.cross(b) << std::endl;
+  std::cout << c << std::endl;
   return 0;
 }

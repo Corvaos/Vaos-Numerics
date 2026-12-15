@@ -183,10 +183,10 @@ namespace vaos::numerics
 
       const T c = std::cos(a.x);
       const T s = std::sin(a.x);
-      output.data[5] *= c;
-      output.data[6] *= s;
-      output.data[9] *= -s;
-      output.data[10] *= c;
+      output.data[5] = c;
+      output.data[6] = s;
+      output.data[9] = -s;
+      output.data[10] = c;
 
       return output;
     }
@@ -249,20 +249,18 @@ namespace vaos::numerics
       return output;
     }
 
-    /// @author Corvaos
-    /// @brief Creates a new matrix (4x4) with projection under a specified aspect
-    /// @param aspect Double as the aspect ratio of the matrix
-    [[nodiscard]] static Matrix<T, 4, 4> projection(const double aspect)
+    [[nodiscard]] static Matrix<T, 4, 4> perspective(const float fov, const float near, const float far)
     {
       Matrix<T, 4, 4> output;
-      if (aspect > 1)
-      {
-        output.data[0] = 1.0f / aspect;
-      }
-      else
-      {
-        output.data[5] = aspect;
-      }
+      if (fov == 0) { throw std::invalid_argument("Cotangent is invalid for this angle (0 degrees)"); }
+      float S = 1.0f / tanf(fov * std::numbers::pi / 360);
+
+      output.valueAt(0, 0) = S;
+      output.valueAt(1, 1) = S;
+      output.valueAt(2, 2) = -far / (far - near);
+      output.valueAt(3, 2) = -far * near / (far - near);
+      output.valueAt(2, 3) = -1;
+
       return output;
     }
 
@@ -276,13 +274,13 @@ namespace vaos::numerics
     )
     {
       Matrix<T, 4, 4> output;
-      output.valueAt(0,0) = 2.0f / (right-left);
-      output.valueAt(1,1) = 2.0f / (top-bottom);
-      output.valueAt(2,2) = 2.0f / (far-near);
+      output.valueAt(0, 0) = 2.0f / (right - left);
+      output.valueAt(1, 1) = 2.0f / (top - bottom);
+      output.valueAt(2, 2) = 2.0f / (far - near);
 
       output.valueAt(0, 3) = -(right + left) / (right - left);
       output.valueAt(1, 3) = -(top + bottom) / (top - bottom);
-      output.valueAt(2  , 3) = -(far + near) / (far - near);
+      output.valueAt(2, 3) = -(far + near) / (far - near);
 
       return output;
     }
