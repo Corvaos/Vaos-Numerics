@@ -249,17 +249,19 @@ namespace vaos::numerics
       return output;
     }
 
-    [[nodiscard]] static Matrix<T, 4, 4> perspective(const float fov, const float near, const float far)
+    [[nodiscard]] static Matrix<T, 4, 4> perspective(const float fov, const float near, const float far, const float aspectRatio)
     {
       Matrix<T, 4, 4> output;
       if (fov == 0) { throw std::invalid_argument("Cotangent is invalid for this angle (0 degrees)"); }
       float S = 1.0f / tanf(fov * std::numbers::pi / 360);
 
-      output.valueAt(0, 0) = S;
+      output.valueAt(0, 0) = S / aspectRatio;
       output.valueAt(1, 1) = S;
+
       output.valueAt(2, 2) = -far / (far - near);
-      output.valueAt(3, 2) = -far * near / (far - near);
-      output.valueAt(2, 3) = -1;
+      output.valueAt(2, 3) = -far * near / (far - near);
+
+      output.valueAt(3, 2) = -1;
 
       return output;
     }
